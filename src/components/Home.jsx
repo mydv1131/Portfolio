@@ -4,7 +4,7 @@ import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 const MotionLink = motion(NavLink);
 
-import profile from "../assets/profile.jpeg";
+import profile from "../assets/P3.png";
 
 const Home = () => {
 
@@ -15,8 +15,8 @@ const Home = () => {
          bg-transparent px-6 top-8 relative overflow-hidden">
 
             {/* Background Glow */}
-            <div className="absolute w-72 h-72 bg-yellow-400/30 rounded-full blur-3xl top-20 left-10"></div>
-            <div className="absolute w-72 h-72 bg-blue-400/30 rounded-full blur-3xl bottom-20 right-10"></div>
+            <div className="absolute w-72 h-72 bg-yellow-400/30 rounded-full blur-3xl top-5 right-0"></div>
+            <div className="absolute w-72 h-72 bg-blue-400/30 rounded-full blur-3xl bottom-20 left-10"></div>
 
             <div className="max-w-6xl w-full grid md:grid-cols-2 gap-10 items-center z-10">
 
@@ -98,7 +98,7 @@ const Home = () => {
                         <img
                             src={profile}
                             alt="Profile"
-                            className="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-yellow-400 shadow-xl"
+                            className="w-65 h-64 md:w-80 md:h-80 object-con rounded-t-full"
                         />
                     </div>
                 </motion.div>

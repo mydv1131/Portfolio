@@ -116,6 +116,7 @@ const Resume = () => {
                     href="https://drive.google.com/file/d/1qSBuorTHyPbtGc6w_R-INtQIhyegZE9l/view?usp=sharing"
                     download
                     className="flex items-center gap-3 bg-black text-white px-6 py-3 rounded-full hover:scale-105 transition"
+                    target="_main"
                 >
                     <FaDownload />
                     Download Resume

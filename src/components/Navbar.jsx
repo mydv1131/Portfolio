@@ -30,7 +30,7 @@ const Navbar = () => {
           rounded-2xl
         "
                 >
-                    <h1
+                    {/* <h1
                         className="
             text-lg font-semibold
             bg-gradient-to-r from-black to-yellow-500
@@ -38,7 +38,7 @@ const Navbar = () => {
           "
                     >
                         Mohit Yadav
-                    </h1>
+                    </h1> */}
 
                     {/* Hamburger */}
                     <button
