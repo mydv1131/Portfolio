@@ -1,26 +1,44 @@
-import React, { useState } from 'react'
-import { NavLink } from 'react-router-dom'
-import { motion, AnimatePresence } from 'motion/react'
+import React, { useState } from "react";
+import { NavLink } from "react-router-dom";
+import { motion, AnimatePresence } from "motion/react";
 
-import Github from '../assets/Github.svg'
-import Home from '../assets/Home.svg'
-import Project from '../assets/Projects.svg'
-import Leetcode from '../assets/Leetcode.svg'
-import Resume from '../assets/Resume.svg'
-import Skill from '../assets/Skill.svg'
+const MotionLink = motion(NavLink);
+
+const navItems = [
+    { name: "Home", path: "/" },
+    { name: "Project", path: "/Github" },
+    { name: "LeetCode", path: "/Leetcode" },
+    { name: "Resume", path: "/Resume" },
+];
 
 const Navbar = () => {
-    const [open, setOpen] = useState(false)
-    const MotionLink = motion(NavLink);
+    const [open, setOpen] = useState(false);
 
     return (
         <>
             {/* ================= MOBILE NAVBAR ================= */}
+
             <nav className="md:hidden fixed top-0 left-0 w-full z-50">
 
                 {/* Top Bar */}
-                <div className="m-3 flex items-center justify-between px-5 py-4 bg-white/20 backdrop-blur-xl border-2 rounded-2xl border-[#964c0b]">
-                    <h1 className="text-lg font-semibold bg-gradient-to-r from-black to-yellow-500 bg-clip-text text-transparent">Mohit Yadav</h1>
+                <div
+                    className="
+          m-3 flex items-center justify-between
+          px-5 py-4
+          bg-white/20 backdrop-blur-xl
+          border border-[#964c0b]
+          rounded-2xl
+        "
+                >
+                    <h1
+                        className="
+            text-lg font-semibold
+            bg-gradient-to-r from-black to-yellow-500
+            bg-clip-text text-transparent
+          "
+                    >
+                        Mohit Yadav
+                    </h1>
 
                     {/* Hamburger */}
                     <button
@@ -42,37 +60,38 @@ const Navbar = () => {
                     </button>
                 </div>
 
-                {/* Animated Dropdown */}
+                {/* Mobile Dropdown */}
                 <AnimatePresence>
                     {open && (
                         <motion.div
-                            initial={{ y: -300, opacity: 0 }}
+                            initial={{ y: -200, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
-                            exit={{ y: -300, opacity: 0 }}
-                            transition={{ duration: 0.6 }}
-                            className="bg-white-300/20 border-2 border-yellow-500  backdrop-blur-xl px-6 py-6 space-y-6 m-3 rounded-2xl z-50"
+                            exit={{ y: -200, opacity: 0 }}
+                            transition={{ duration: 0.35 }}
+                            className="
+              mx-3 px-6 py-6
+              space-y-5
+              rounded-2xl
+              bg-white/20 backdrop-blur-xl
+              border border-[#964c0b]
+            "
                         >
-                            {[
-                                { to: "/", icon: Home },
-                                { to: "/Github", icon: Github },
-                                { to: "/projects", icon: Project },
-                                { to: "/Leetcode", icon: Leetcode },
-                                { to: "/Resume", icon: Resume },
-                                { to: "/Skills", icon: Skill },
-                            ].map((item) => (
+                            {navItems.map((item) => (
                                 <NavLink
-                                    key={item.to}
-                                    to={item.to}
+                                    key={item.path}
+                                    to={item.path}
                                     onClick={() => setOpen(false)}
                                     className={({ isActive }) =>
-                                        `flex items-center gap-4 text-lg ${isActive
-                                            ? "text-green-400"
-                                            : "text-yellow-500"
-                                        }`
+                                        `
+                    block text-lg font-medium transition
+                    ${isActive
+                                            ? "text-green-500"
+                                            : "text-[#964c0b] hover:text-yellow-600"
+                                        }
+                    `
                                     }
                                 >
-                                    <img src={item.icon} alt="" className="h-6 w-6" />
-                                    {item.to.replace("/", "")}
+                                    {item.name}
                                 </NavLink>
                             ))}
                         </motion.div>
@@ -81,103 +100,47 @@ const Navbar = () => {
             </nav>
 
             {/* ================= DESKTOP NAVBAR ================= */}
+
             <motion.nav
-                initial={{ opacity: 0, y: 50 }}
+                initial={{ opacity: 0, y: -40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1 }}
+                transition={{ duration: 0.8 }}
                 className="
-                fixed bottom-0 left-1/2 -translate-x-1/2
-                hidden md:flex items-center justify-center gap-6
-                px-6 py-3
-                bg-white-300/15 backdrop-blur-2xl
-                shadow-2xl shadow-[0_0_30px_rgba(0,0,0,0.4)] border border-[#964c0b]
-                rounded-2xl
-                m-6
-                z-50
-                h-20
-                "
+        fixed top-6 left-1/2 -translate-x-1/2
+        hidden md:flex items-center gap-8
+        px-8 py-4
+        bg-white/20 backdrop-blur-xl
+        border border-[#964c0b]
+        rounded-2xl
+        shadow-lg
+        z-50
+        "
             >
-                <MotionLink
-                    to="/"
-                    className={({ isActive }) =>
-                        `btn btn-ghost hover:-translate-y-4 duration-100 ease-in-out hover:scale-120 transition-all duration-300
-                         ${isActive
-                            ? "rounded-2xl bg-[#964c0b]/25 backdrop-blur-2xl hover:shadow-2xl hover:shadow-[0_0_30px_rgba(0,0,0,0.4)]"
-                            : ""
-                        }`
-                    }
-                >
-                    <img src={Home} alt="Home" className="h-15 w-15" />
-
-                </MotionLink>
-
-                <MotionLink
-                    to="/Github"
-                    className={({ isActive }) =>
-                        `btn btn-ghost hover:-translate-y-4 duration-100 ease-in-out hover:scale-120 transition-all duration-300
-                         ${isActive
-                            ? "rounded-2xl bg-[#964c0b]/25 backdrop-blur-2xl hover:shadow-2xl hover:shadow-[0_0_30px_rgba(0,0,0,0.4)]"
-                            : ""
-                        }`
-                    }
-                >
-                    <img src={Github} alt="Github" className="h-15 w-15" />
-                </MotionLink>
-
-                <MotionLink
-                    to="/projects"
-                    className={({ isActive }) =>
-                        `btn btn-ghost hover:-translate-y-4 duration-100 ease-in-out hover:scale-120 transition-all duration-300
-                         ${isActive
-                            ? "rounded-2xl bg-[#964c0b]/25 backdrop-blur-2xl hover:shadow-2xl hover:shadow-[0_0_30px_rgba(0,0,0,0.4)]"
-                            : ""
-                        }`
-                    }
-                >
-                    <img src={Project} alt="" className="h-15 w-15" />
-                </MotionLink>
-
-                <MotionLink
-                    to="/Leetcode"
-                    className={({ isActive }) =>
-                        `btn btn-ghost hover:-translate-y-4 duration-100 ease-in-out hover:scale-120 transition-all duration-300
-                         ${isActive
-                            ? "rounded-2xl bg-[#964c0b]/25 backdrop-blur-2xl hover:shadow-2xl hover:shadow-[0_0_30px_rgba(0,0,0,0.4)]"
-                            : ""
-                        }`
-                    }
-                >
-                    <img src={Leetcode} alt="" className="h-15 w-15" />
-                </MotionLink>
-
-                <MotionLink
-                    to="/Resume"
-                    className={({ isActive }) =>
-                        `btn btn-ghost hover:-translate-y-4 duration-100 ease-in-out hover:scale-120 transition-all duration-300
-                         ${isActive
-                            ? "rounded-2xl bg-[#964c0b]/25 backdrop-blur-2xl hover:shadow-2xl hover:shadow-[0_0_30px_rgba(0,0,0,0.4)]"
-                            : ""
-                        }`
-                    }
-                >
-                    <img src={Resume} alt="" className="h-15 w-15" />
-                </MotionLink>
-
-                <MotionLink
-                    to="/Skills"
-                    className={({ isActive }) =>
-                        `btn btn-ghost hover:-translate-y-4 duration-100 ease-in-out hover:scale-120 transition-all duration-300
-                         ${isActive
-                            ? "rounded-2xl bg-[#964c0b]/25 backdrop-blur-2xl hover:shadow-2xl hover:shadow-[0_0_30px_rgba(0,0,0,0.4)]"
-                            : ""
-                        }`
-                    }
-                >
-                    <img src={Skill} alt="" className="h-15 w-15" />
-                </MotionLink>
+                {navItems.map((link) => (
+                    <MotionLink
+                        key={link.path}
+                        to={link.path}
+                        whileHover={{ y: -4, scale: 1.05 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                        className={({ isActive }) =>
+                            `
+              px-4 py-2
+              rounded-lg
+              font-medium
+              transition-all duration-300
+              ${isActive
+                                ? "bg-black text-[#ffffff]"
+                                : "text-black hover:bg-black/20"
+                            }
+              `
+                        }
+                    >
+                        {link.name}
+                    </MotionLink>
+                ))}
             </motion.nav>
         </>
-    )
-}
+    );
+};
 
-export default Navbar
+export default Navbar;

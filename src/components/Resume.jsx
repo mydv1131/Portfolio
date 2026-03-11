@@ -113,7 +113,7 @@ const Resume = () => {
             {/* DOWNLOAD RESUME */}
             <div className="flex justify-center mt-16">
                 <a
-                    href="/resume.pdf"
+                    href="https://drive.google.com/file/d/1qSBuorTHyPbtGc6w_R-INtQIhyegZE9l/view?usp=sharing"
                     download
                     className="flex items-center gap-3 bg-black text-white px-6 py-3 rounded-full hover:scale-105 transition"
                 >

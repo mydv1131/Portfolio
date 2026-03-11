@@ -1,12 +1,18 @@
-import { motion } from "motion/react";
-import React from "react";
+import { motion, AnimatePresence } from "motion/react";
+import React, { useState } from "react";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
-import profile from "../assets/profile.jpeg"; // add your photo
+import { NavLink } from "react-router-dom";
+const MotionLink = motion(NavLink);
+
+import profile from "../assets/profile.jpeg";
 
 const Home = () => {
+
+    const [openModal, setOpenModal] = useState(false);
+
     return (
         <section className="h-screen w-full flex items-center justify-center
-         bg-transparent px-6 top-5 relative overflow-hidden">
+         bg-transparent px-6 top-8 relative overflow-hidden">
 
             {/* Background Glow */}
             <div className="absolute w-72 h-72 bg-yellow-400/30 rounded-full blur-3xl top-20 left-10"></div>
@@ -39,7 +45,7 @@ const Home = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 1, delay: 0.6 }}
-                        className="mt-6 text-white max-w-lg bg-[#9b730e73] rounded-2xl p-2"
+                        className="mt-6 text-white max-w-lg bg-[#060606ca] rounded-2xl p-2"
                     >
                         Passionate about building scalable web applications and modern
                         mobile experiences. I love solving real-world problems through
@@ -53,11 +59,17 @@ const Home = () => {
                         transition={{ delay: 1 }}
                         className="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
                     >
-                        <button className="px-6 py-3 bg-black text-white rounded-full hover:scale-105 transition">
+                        <MotionLink
+                            to="/Github"
+                            className="px-6 py-3 border border-black rounded-full hover:bg-black hover:text-white transition"
+                        >
                             View Projects
-                        </button>
+                        </MotionLink>
 
-                        <button className="px-6 py-3 border border-black rounded-full hover:bg-black hover:text-white transition">
+                        <button
+                            onClick={() => setOpenModal(true)}
+                            className="px-6 py-3 border border-black rounded-full hover:bg-black hover:text-white transition"
+                        >
                             Contact Me
                         </button>
                     </motion.div>
@@ -88,12 +100,74 @@ const Home = () => {
                             alt="Profile"
                             className="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-yellow-400 shadow-xl"
                         />
-
-                        {/* Floating Ring Animation */}
-                        <div className="absolute inset-0 rounded-full border-2 border-yellow-500 animate-ping"></div>
                     </div>
                 </motion.div>
             </div>
+
+            {/* ================= CONTACT MODAL ================= */}
+
+            <AnimatePresence>
+                {openModal && (
+
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50"
+                    >
+
+                        {/* Modal Box */}
+                        <motion.div
+                            initial={{ scale: 0.7, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.7, opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="bg-white rounded-2xl p-8 w-[90%] max-w-md shadow-xl relative"
+                        >
+
+                            {/* Close Button */}
+                            <button
+                                onClick={() => setOpenModal(false)}
+                                className="absolute top-3 right-4 text-gray-500 hover:text-black text-xl"
+                            >
+                                ✕
+                            </button>
+
+                            <h2 className="text-2xl font-bold mb-6 text-center">
+                                Contact Me
+                            </h2>
+
+                            <div className="space-y-4 text-center">
+
+                                <p className="text-gray-700">
+                                    📧 Email: <span className="font-medium">mohityadav@example.com</span>
+                                </p>
+
+                                <p className="text-gray-700">
+                                    📞 Phone: <span className="font-medium">+91 XXXXX XXXXX</span>
+                                </p>
+
+                                <p className="text-gray-700">
+                                    📍 Location: <span className="font-medium">Jalandhar, India</span>
+                                </p>
+
+                                <div className="flex justify-center gap-6 text-2xl mt-6">
+
+                                    <FaGithub className="cursor-pointer hover:scale-110 transition" />
+                                    <FaLinkedin className="cursor-pointer hover:text-blue-600 hover:scale-110 transition" />
+                                    <FaInstagram className="cursor-pointer hover:text-pink-500 hover:scale-110 transition" />
+
+                                </div>
+
+                            </div>
+
+                        </motion.div>
+
+                    </motion.div>
+
+                )}
+            </AnimatePresence>
+
         </section>
     );
 };

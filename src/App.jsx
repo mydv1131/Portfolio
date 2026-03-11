@@ -4,13 +4,7 @@ const App = () => {
   return (
     <div
       className="
-    min-h-screen
-    bg-cover
-    bg-center
-    bg-no-repeat
-    bg-fixed
-    bg-[url('/src/assets/mobileBack.svg')]
-    md:bg-[url('/src/assets/background.svg')]
+    h-screen
     bg-white
     md:bg-transparent
   "
