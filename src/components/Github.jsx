@@ -18,69 +18,54 @@ function Github() {
     }, []);
 
     return (
-        <div className="min-h-screen overflow-y-auto px-6 pt-28 pb-16 bg-transparent">
+        <div className="min-h-screen relative z-10 pt-32 pb-20 px-6">
+            <div className="max-w-6xl mx-auto">
+                {/* Heading */}
+                <motion.h1 
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-4xl md:text-5xl font-extrabold text-center mb-16 tracking-tight bg-linear-to-r from-sky-400 to-indigo-500 text-transparent bg-clip-text"
+                >
+                    GitHub Repositories
+                </motion.h1>
 
-            {/* Heading */}
-            <h1 className="text-3xl md:text-5xl font-bold text-center mb-10
-      bg-gradient-to-r from-black to-yellow-500 bg-clip-text text-transparent">
-                GitHub Repositories
-            </h1>
-
-            {/* Repo Grid */}
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
-
-                {repos.map((repo) => (
-                    <motion.div
-                        key={repo.id}
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="
-            bg-white/5
-            backdrop-blur-lg
-            border border-[#964c0b]
-            rounded-2xl
-            p-6
-            transition-all duration-300
-            hover:-translate-y-2
-            hover:shadow-xl
-            hover:shadow-[#964c0b]/20
-            hover:bg-[#964c0b]/20
-          "
-                    >
-
-                        {/* Repo Name */}
-                        <h3 className="text-xl font-semibold bg-gradient-to-r from-black to-yellow-500 bg-clip-text text-transparent mb-2">
-                            {repo.name}
-                        </h3>
-
-                        {/* Description */}
-                        <p className="text-gray-300 text-sm mb-4">
-                            {repo.description || "No description available."}
-                        </p>
-
-                        {/* View Button */}
-                        <a
-                            href={repo.html_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="
-              inline-block
-              px-4 py-2
-              text-sm font-medium
-              rounded-lg
-              text-[#964c0b]
-              transition
-              hover:bg-[#964c0b]
-              hover:text-amber-100
-            "
+                {/* Repo Grid */}
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {repos.map((repo, index) => (
+                        <motion.div
+                            key={repo.id}
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: index * 0.05 }}
+                            className="glass-intense rounded-2xl p-6 flex flex-col h-full hover:-translate-y-2 transition-transform duration-300 group"
                         >
-                            View Repo
-                        </a>
+                            <div className="flex-1">
+                                {/* Repo Name */}
+                                <h3 className="text-xl font-bold text-slate-200 mb-3 group-hover:text-sky-400 transition-colors">
+                                    {repo.name}
+                                </h3>
+                                {/* Description */}
+                                {repo.description && (
+                                    <p className="text-slate-400 text-sm mb-6 line-clamp-3 leading-relaxed">
+                                        {repo.description}
+                                    </p>
+                                )}
+                            </div>
 
-                    </motion.div>
-                ))}
-
+                            {/* View Button */}
+                            <div className="mt-auto pt-4 border-t border-white/5">
+                                <a
+                                    href={repo.html_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center w-full px-5 py-2.5 text-sm font-medium rounded-xl text-white bg-white/5 hover:bg-sky-500 hover:text-white transition-colors duration-300 border border-white/10"
+                                >
+                                    View Repository
+                                </a>
+                            </div>
+                        </motion.div>
+                    ))}
+                </div>
             </div>
         </div>
     );
