@@ -13,16 +13,16 @@ const LeetCode = () => {
     }, []);
 
     return (
-        <section className="min-h-screen relative z-10 pt-32 pb-20 px-6 w-full flex flex-col items-center">
+        <section className="h-screen relative z-10 pt-30 pb-20 px-6 w-full flex flex-col items-center">
             <div className="max-w-5xl w-full">
 
                 {/* Title */}
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-center mb-16"
+                    className="text-center mb-3"
                 >
-                    <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-linear-to-r from-yellow-400 to-orange-500 text-transparent bg-clip-text">
+                    <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight bg-linear-to-r from-white to-blue-700 text-transparent bg-clip-text">
                         LeetCode Stats
                     </h2>
                     <p className="text-slate-400 mt-4 text-lg">
@@ -37,11 +37,11 @@ const LeetCode = () => {
                 )}
 
                 {data && (
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}
-                        className="glass-intense rounded-[2.5rem] p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center border border-white/10"
+                        className="glass-intense rounded-[2.5rem] py-8 md:p-5 m-0 grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center border border-white/10"
                     >
                         {/* LEFT SIDE */}
                         <div className="flex flex-col items-center md:items-start text-center md:text-left">

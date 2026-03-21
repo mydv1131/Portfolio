@@ -21,10 +21,10 @@ function Github() {
         <div className="min-h-screen relative z-10 pt-32 pb-20 px-6">
             <div className="max-w-6xl mx-auto">
                 {/* Heading */}
-                <motion.h1 
+                <motion.h1
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-4xl md:text-5xl font-extrabold text-center mb-16 tracking-tight bg-linear-to-r from-sky-400 to-indigo-500 text-transparent bg-clip-text"
+                    className="text-4xl md:text-5xl font-extrabold text-center mb-16 tracking-tight bg-linear-to-r from-white to-indigo-500 text-transparent bg-clip-text"
                 >
                     GitHub Repositories
                 </motion.h1>

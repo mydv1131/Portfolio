@@ -85,12 +85,12 @@ const Home = () => {
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 1.2, ease: "easeOut" }}
-                    className="flex justify-center md:justify-end items-center order-1 md:order-2"
+                    className="flex justify-center md:justify-end items-center order-2 md:order-2"
                 >
                     <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
                         {/* Glow behind image */}
                         <div className="absolute inset-0 bg-linear-to-tr from-sky-500 to-purple-600 rounded-full blur-[80px] opacity-40 animate-pulse" style={{ animationDuration: '4s' }}></div>
-                        
+
                         <div className="relative w-full h-full glass-intense rounded-[2.5rem] p-4 flex items-center justify-center overflow-hidden rotate-3 hover:rotate-0 transition-transform duration-500 group">
                             <div className="absolute inset-0 bg-linear-to-b from-white/10 to-transparent pointer-events-none rounded-[2.5rem]" />
                             <img
@@ -146,7 +146,7 @@ const Home = () => {
                                     </div>
                                     <div className="flex flex-col">
                                         <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Email</span>
-                                        <span className="text-slate-200">mohityadav@example.com</span>
+                                        <span className="text-slate-200">yadavmohit112004@gmail.com</span>
                                     </div>
                                 </a>
 
@@ -156,7 +156,7 @@ const Home = () => {
                                     </div>
                                     <div className="flex flex-col">
                                         <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Phone</span>
-                                        <span className="text-slate-200">+91 XXXXX XXXXX</span>
+                                        <span className="text-slate-200">+91 93514 15721</span>
                                     </div>
                                 </a>
 
@@ -166,7 +166,7 @@ const Home = () => {
                                     </div>
                                     <div className="flex flex-col">
                                         <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Location</span>
-                                        <span className="text-slate-200">Jalandhar, India</span>
+                                        <span className="text-slate-200">Haryana, India</span>
                                     </div>
                                 </div>
 
@@ -179,7 +179,7 @@ const Home = () => {
                                     <MotionLink to="https://linkedin.com" target="_main" className="text-slate-400 hover:text-blue-500 transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10">
                                         <FaLinkedin className="text-xl" />
                                     </MotionLink>
-                                    
+
                                     <MotionLink to="https://instagram.com" target="_main" className="text-slate-400 hover:text-pink-500 transition-colors p-2 bg-white/5 rounded-full hover:bg-white/10">
                                         <FaInstagram className="text-xl" />
                                     </MotionLink>

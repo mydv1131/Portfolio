@@ -36,7 +36,7 @@ const Navbar = () => {
                         aria-label="Toggle menu"
                     >
                         <span
-                            className={`w-6 h-0.5 bg-slate-100 transition-all duration-300 ${open ? "rotate-45 translate-y-2" : ""
+                            className={`w-6 h-0.5  transition-all duration-300 ${open ? "rotate-45 bg-red-600 translate-y-2" : "bg-white"
                                 }`}
                         />
                         <span
@@ -44,7 +44,7 @@ const Navbar = () => {
                                 }`}
                         />
                         <span
-                            className={`w-6 h-0.5 bg-slate-100 transition-all duration-300 ${open ? "-rotate-45 -translate-y-2 bg-red-600" : ""
+                            className={`w-6 h-0.5  transition-all duration-300 ${open ? "-rotate-45 -translate-y-2 bg-red-600" : "bg-white"
                                 }`}
                         />
                     </button>
