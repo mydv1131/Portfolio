@@ -74,7 +74,8 @@ const Navbar = () => {
               mt-4 px-6 py-6 pointer-events-auto
               space-y-4
               rounded-2xl
-              glass-intense
+              bg-black/50
+              backdrop-blur-xl
             "
                         >
                             {navItems.map((item) => (
