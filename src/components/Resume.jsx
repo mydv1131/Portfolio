@@ -3,6 +3,11 @@ import React from "react";
 import { FaDownload } from "react-icons/fa";
 
 const Resume = () => {
+    const certification = [
+        { name: "Cloud Computing - NPTEL", link: "#" },
+        { name: "React Js - HackerRank", link: "#" },
+        { name: "Ethical Hacking Industrial Training - Code Sprint", link: "https://drive.google.com/file/d/1jWHp6ahhcUfhL9GqA3CWRtR_CaYlqHdw/view?usp=sharing" }
+    ];
     return (
         <section className="min-h-screen relative z-10 pt-32 pb-20 px-6 md:px-12 w-full">
 
@@ -10,7 +15,7 @@ const Resume = () => {
             <motion.h1
                 initial={{ opacity: 0, y: -30 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-4xl md:text-5xl font-extrabold text-center mb-16 tracking-tight bg-linear-to-r from-sky-400 to-indigo-500 text-transparent bg-clip-text"
+                className="text-4xl md:text-5xl font-extrabold text-center mb-16 tracking-tight bg-linear-to-r from-white to-indigo-500 text-transparent bg-clip-text"
             >
                 My Resume
             </motion.h1>
@@ -78,15 +83,21 @@ const Resume = () => {
                         <div className="relative pl-6 border-l-2 border-slate-700/50">
                             <div className="absolute w-3 h-3 bg-blue-500 rounded-full -left-[7px] top-1.5 shadow-[0_0_10px_rgba(59,130,246,0.6)]"></div>
                             <h3 className="text-xl font-bold text-slate-200">B.Tech - Computer Science</h3>
-                            <p className="text-sky-300 font-medium mt-1">XYZ University</p>
-                            <p className="text-sm text-slate-400 mt-2 font-mono bg-black/30 inline-block px-3 py-1 rounded-md">2022 – 2026</p>
+                            <p className="text-sky-300 font-medium mt-1">Lovely Professional University</p>
+                            <p className="text-sm text-slate-400 mt-2 font-mono bg-black/30 inline-block px-3 py-1 rounded-md">2023 – present</p>
                         </div>
 
                         <div className="relative pl-6 border-l-2 border-slate-700/50">
                             <div className="absolute w-3 h-3 bg-slate-500 rounded-full -left-[7px] top-1.5"></div>
                             <h3 className="text-xl font-bold text-slate-200">Higher Secondary</h3>
-                            <p className="text-slate-300 font-medium mt-1">ABC School</p>
-                            <p className="text-sm text-slate-400 mt-2 font-mono bg-black/30 inline-block px-3 py-1 rounded-md">2020 – 2022</p>
+                            <p className="text-slate-300 font-medium mt-1">Rashtriya Sr. Sec. School</p>
+                            <p className="text-sm text-slate-400 mt-2 font-mono bg-black/30 inline-block px-3 py-1 rounded-md">2021 – 2022</p>
+                        </div>
+                        <div className="relative pl-6 border-l-2 border-slate-700/50">
+                            <div className="absolute w-3 h-3 bg-slate-500 rounded-full -left-[7px] top-1.5"></div>
+                            <h3 className="text-xl font-bold text-slate-200">Matriculation</h3>
+                            <p className="text-slate-300 font-medium mt-1">Holy Child School</p>
+                            <p className="text-sm text-slate-400 mt-2 font-mono bg-black/30 inline-block px-3 py-1 rounded-md">2019 – 2020</p>
                         </div>
                     </div>
                 </motion.div>
@@ -100,25 +111,31 @@ const Resume = () => {
                 >
                     <h2 className="text-2xl font-bold mb-6 text-purple-400">Certifications</h2>
 
-                    <ul className="space-y-4">
-                        {[
-                            "MERN Stack Development",
-                            "Data Structures & Algorithms",
-                            "Android Development",
-                            "Java Programming"
-                        ].map((cert, i) => (
-                            <li key={i} className="flex items-center gap-4 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">
-                                <div className="w-2 h-2 rounded-full bg-purple-500"></div>
-                                <span className="text-slate-200 font-medium">{cert}</span>
-                            </li>
+                    <div className="space-y-4">
+                        {certification.map((cert, i) => (
+                            <a
+                                key={i}
+                                href={cert.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center justify-between bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors group cursor-pointer"
+                            >
+                                <div className="flex items-center gap-4">
+                                    <div className="w-2 h-2 rounded-full bg-purple-500 group-hover:scale-125 transition-transform duration-300"></div>
+                                    <span className="text-slate-200 font-medium group-hover:text-purple-300 transition-colors">{cert.name}</span>
+                                </div>
+                                <span className="bg-purple-500/10 text-purple-400 text-sm font-semibold px-4 py-1.5 rounded-lg border border-purple-500/20 group-hover:bg-purple-500 group-hover:text-white transition-all duration-300">
+                                    View Credential
+                                </span>
+                            </a>
                         ))}
-                    </ul>
+                    </div>
                 </motion.div>
 
             </div>
 
             {/* DOWNLOAD RESUME */}
-            <motion.div 
+            <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

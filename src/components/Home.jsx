@@ -140,7 +140,7 @@ const Home = () => {
 
                             <div className="space-y-6">
 
-                                <a href="mailto:mohityadav@example.com" className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition-colors group">
+                                <a href="mailto:yadavmohit112004@gmail.com" className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition-colors group">
                                     <div className="w-10 h-10 rounded-full bg-sky-500/20 flex items-center justify-center text-sky-400 group-hover:bg-sky-500 group-hover:text-white transition-colors">
                                         <FaEnvelope />
                                     </div>
@@ -150,7 +150,7 @@ const Home = () => {
                                     </div>
                                 </a>
 
-                                <a href="tel:+91XXXXXXXXXX" className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition-colors group">
+                                <a href="tel:+91 9351415721" className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 transition-colors group">
                                     <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 group-hover:bg-green-500 group-hover:text-white transition-colors">
                                         <FaPhoneAlt />
                                     </div>

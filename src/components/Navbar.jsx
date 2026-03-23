@@ -69,7 +69,7 @@ const Navbar = () => {
                             initial={{ y: -20, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
                             exit={{ y: 20, opacity: 0 }}
-                            transition={{ duration: 0.35, ease: "easeInOut" }}
+                            transition={{ duration: 0.35, ease: "spring" }}
                             className="
               mt-4 px-6 py-6 pointer-events-auto
               space-y-4
