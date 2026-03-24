@@ -4,7 +4,8 @@ import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope, FaPhoneAlt, FaMapMarkerA
 import { NavLink } from "react-router-dom";
 const MotionLink = motion(NavLink);
 
-import profile from "../assets/P3.png";
+// import profile from "../assets/P3.png";
+import profile from "../assets/P1.png"
 
 const Home = () => {
 

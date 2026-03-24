@@ -1,11 +1,13 @@
 import { motion } from "motion/react";
+import { link } from "motion/react-client";
 import React from "react";
 import { FaDownload } from "react-icons/fa";
 
 const Resume = () => {
     const certification = [
-        { name: "Cloud Computing - NPTEL", link: "#" },
-        { name: "React Js - HackerRank", link: "#" },
+        { name: "Cloud Computing - NPTEL", link: "https://drive.google.com/file/d/14ovEx-T-zKsElZ8y9RqYX19oec57FoJE/view?usp=sharing" },
+        { name: "DIGITAL SKILLS: SOCIAL MEDIA - ACCENTURE", link: "https://drive.google.com/file/d/1hB9ep3KSFfMytdr9WbZOrrQf4WIEGQ_V/view?usp=sharing" },
+        { name: "React Js - HackerRank", link: "https://drive.google.com/file/d/16e-RzI9Zefa2srFYYNGKmn2Yz0GxZzqO/view?usp=sharing" },
         { name: "Ethical Hacking Industrial Training - Code Sprint", link: "https://drive.google.com/file/d/1jWHp6ahhcUfhL9GqA3CWRtR_CaYlqHdw/view?usp=sharing" }
     ];
     return (
@@ -55,14 +57,17 @@ const Resume = () => {
                             "Node.js",
                             "Express",
                             "MongoDB",
-                            "Android",
-                            "Tailwind",
+                            "Android - Jetpack Compose",
+                            "Kotlin",
+                            "TailwindCSS",
                             "Git",
                             "DSA",
                         ].map((skill, index) => (
                             <span
                                 key={index}
-                                className="px-5 py-2.5 bg-white/5 border border-white/10 text-slate-200 rounded-full text-sm font-medium tracking-wide hover:bg-white/10 transition-colors cursor-default"
+                                className="px-5 py-2.5 bg-white/5 border border-white/10 text-slate-200 
+                                rounded-full text-sm font-medium tracking-wide
+                                 hover:bg-white/10 transition-colors cursor-default"
                             >
                                 {skill}
                             </span>
