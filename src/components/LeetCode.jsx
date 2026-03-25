@@ -25,7 +25,7 @@ const LeetCode = () => {
     }, []);
 
     return (
-        <section className="w-full relative z-10 py-8 flex flex-col items-center">
+        <section className="w-full relative z-10 py-8 flex flex-col items-center top-17">
             <div className="max-w-5xl w-full">
 
                 {/* Title */}
